@@ -27,14 +27,14 @@ nav ul a:hover{color:var(--cy)}
 .glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 70% 30%,rgba(31,196,204,.22),transparent 70%),radial-gradient(35% 30% at 20% 85%,rgba(201,132,67,.13),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.08)}}
 .grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.bar{position:absolute;left:0;right:0;height:50%;background:#000;z-index:30;pointer-events:none;animation:open 1.6s .3s cubic-bezier(.7,0,.2,1) forwards}
-.bar.t{top:0}.bar.b{bottom:0;animation-name:open2}
-@keyframes open{to{transform:translateY(-100%)}}@keyframes open2{to{transform:translateY(100%)}}
 .hero .wrap{position:relative;z-index:2}
+.hero .wrap>*{animation:fadeIn 1s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .wrap>:nth-child(2){animation-delay:.15s}.hero .wrap>:nth-child(3){animation-delay:.3s}.hero .wrap>:nth-child(4){animation-delay:.45s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}}
 .badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid #1f3a3f;background:rgba(9,18,22,.7);padding:.45rem 1rem;border-radius:999px;font-size:.9rem;color:var(--text)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.hero h1{font:800 clamp(3.2rem,15.5vw,13rem)/.9 var(--d);letter-spacing:-.03em;margin:1.4rem 0 1.6rem;background:linear-gradient(180deg,#fff 30%,#7fb9bd);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.hero h1{font:800 clamp(2rem,11vw,9.5rem)/1 var(--d);white-space:nowrap;letter-spacing:-.03em;margin:1.4rem 0 1.6rem;background:linear-gradient(180deg,#fff 30%,#7fb9bd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .sub{font-size:clamp(1.1rem,2vw,1.5rem);max-width:40ch;color:#c4d3d4}
 .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
 .scroll{position:absolute;bottom:1.6rem;left:50%;width:1px;height:44px;background:linear-gradient(var(--cy),transparent);z-index:2}
@@ -117,4 +117,9 @@ dialog button{position:absolute;right:.6rem;top:.6rem;z-index:2;background:rgba(
  .qr{display:none}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar{display:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* back to top */
+#top-btn{position:fixed;right:1.4rem;bottom:1.4rem;z-index:25;width:50px;height:50px;border-radius:50%;border:1px solid var(--cy);background:rgba(4,8,10,.85);backdrop-filter:blur(8px);color:var(--cy);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+#top-btn.show{opacity:1;visibility:visible;transform:none}
+#top-btn:hover{background:var(--cy);color:#021416;box-shadow:0 0 24px rgba(31,196,204,.45)}
+#top-btn svg{width:20px;height:20px}

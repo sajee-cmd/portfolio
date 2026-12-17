@@ -27,7 +27,9 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)close();});
 dlg.addEventListener('cancel',()=>{fr.src='';});
 /* header + reveal */
 const hd=document.getElementById('hd');
-addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>40),{passive:true});
+const tb=document.getElementById('top-btn');
+addEventListener('scroll',()=>{hd.classList.toggle('s',scrollY>40);tb.classList.toggle('show',scrollY>600);},{passive:true});
+tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* contact form -> opens the visitor's email app */
