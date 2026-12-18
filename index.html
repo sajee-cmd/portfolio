@@ -4,8 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SAJEEVAN | Video Editor &amp; AI-Assisted Video Creator</title>
-  <meta name="description" content="Portfolio of S J Sajeevan, a multimedia student and video editor creating cinematic, AI-assisted visual stories. Open to internships and freelance projects.">
+  <title>SAJEEVAN | Aspiring Video Editor &amp; AI-Assisted Video Creator</title>
+  <meta name="description" content="Portfolio of S J Sajeevan, a multimedia student and aspiring video editor learning to create cinematic, AI-assisted visual stories. Open to internships and freelance projects.">
+
+  <meta name="theme-color" content="#04080a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,16 +22,16 @@
   <!-- Header -->
   <header id="hd">
     <div class="wrap">
-      <nav>
-        <a class="logo" href="#top">SAJEEVAN</a>
-        <ul>
+      <nav aria-label="Main">
+        <a class="logo" href="#top">VIDEO EDITOR</a>
+        <ul id="menu">
           <li><a href="#about">About</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#process">AI workflow</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="btn g sm" href="mailto:sjsajeevan2006@gmail.com">Email me</a>
+        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </nav>
     </div>
   </header>
@@ -42,7 +44,7 @@
       <div class="wrap">
         <span class="badge"><i></i>Open to Video Editing Internships &amp; Freelance Projects</span>
         <h1>SAJEEVAN</h1>
-        <p class="sub">Video editor and AI-assisted video creator, turning raw clips and generated visuals into cinematic stories.</p>
+        <p class="sub">Aspiring video editor and AI-assisted video creator, learning to turn raw clips and generated visuals into cinematic stories.</p>
         <div class="cta">
           <a class="btn p" href="#work">Watch my work</a>
           <a class="btn g" href="#contact">Let's work together</a>
@@ -60,11 +62,13 @@
         <div class="rv">
           <h2>A visual storyteller in the making.</h2>
           <p>I'm S J Sajeevan, a B.Voc Multimedia and Animation student at Bharathiar University, Coimbatore, now in my 6th semester.</p>
-          <p>Video editing is where I'm at my best: working with footage, choosing the right music, building atmosphere and turning raw clips into videos people want to finish.</p>
+          <p>Video editing is what I enjoy most, and where I'm putting most of my learning: working with footage, choosing the right music, building atmosphere and turning raw clips into videos people want to finish.</p>
           <p>I also create with AI, using tools like Google Flow to generate visuals and combining them with traditional editing. My goal is to build my own creative style and work on projects that tell stories through images.</p>
+          <p>I'm still in the learning stage, and every project teaches me something new. I'm looking for internships and projects where I can learn from experienced people and keep improving.</p>
           <div class="facts">
             <span>Bharathiar University</span>
             <span>6th semester</span>
+            <span>Currently learning</span>
             <span>Coimbatore, India</span>
           </div>
         </div>
@@ -75,7 +79,7 @@
     <section class="work" id="work">
       <div class="wrap">
         <h2 class="rv">Selected work</h2>
-        <p class="lead rv">Four projects across AI-assisted production, mobile editing and cinematic editing. Select any film to watch it here.</p>
+        <p class="lead rv">Projects from my learning journey, across AI-assisted production and cinematic editing. Select any film to watch it here.</p>
         <div class="grid" id="grid"></div>
       </div>
     </section>
@@ -84,7 +88,7 @@
     <section id="services">
       <div class="wrap">
         <h2 class="rv">What I can make for you</h2>
-        <p class="lead rv">Available for freelance projects, with a quick turnaround and a focus on pacing, sound and mood.</p>
+        <p class="lead rv">Open to freelance projects while I keep learning. I put real care into pacing, sound and mood, and I always aim to improve.</p>
         <div class="svc rv">
           <div>
             <h3>Cinematic edits &amp; teasers</h3>
@@ -143,7 +147,6 @@
             <ul>
               <li class="m">Premiere Pro</li>
               <li>CapCut</li>
-              <li>KineMaster</li>
             </ul>
           </div>
           <div>
@@ -169,12 +172,12 @@
       <div class="wrap box">
         <div class="rv">
           <h2>Let's make something worth watching.</h2>
-          <p class="lead">Recruiting for an internship or planning a project? Send me a message.</p>
+          <p class="lead">Offering an internship or planning a project? I'm a student who is eager to learn and to do good work. Send me a message.</p>
           <a class="mail" href="mailto:sjsajeevan2006@gmail.com">sjsajeevan2006@gmail.com</a>
           <div class="cta flush">
             <a class="btn g" href="https://www.linkedin.com/in/sajeevan-s-j-81959a316" target="_blank" rel="noopener">LinkedIn</a>
-            <!-- To activate: put your CV file in this folder, set href="sajeevan-cv.pdf" and remove aria-disabled -->
-            <a class="btn g" href="#contact" aria-disabled="true" title="CV coming soon">Download CV (coming soon)</a>
+            <!-- CV: save your file as "sajeevan-cv.pdf" in the same folder as index.html -->
+            <a class="btn g" href="sajeevan-cv.pdf" target="_blank" rel="noopener noreferrer"> Resume ↗</a>
           </div>
           <form id="f">
             <input name="n" placeholder="Your name" required aria-label="Your name">
@@ -203,9 +206,30 @@
   </button>
 
   <!-- Video pop-up -->
-  <dialog id="dlg">
-    <button id="x" aria-label="Close video">✕</button>
-    <video id="vd" controls playsinline preload="none"></video>
+  <dialog id="dlg" aria-label="Video player">
+    <button id="x" type="button" aria-label="Close video">✕</button>
+    <div class="player" id="pl" tabindex="-1">
+      <video id="vd" playsinline disablepictureinpicture preload="none"></video>
+      <div class="bar" id="bar">
+        <button class="cb" id="pp" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <span class="tm"><span id="cur">0:00</span> / <span id="dur">0:00</span></span>
+        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
+        <button class="cb" id="mu" type="button" aria-label="Mute">
+          <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <button class="cb" id="pip" type="button" aria-label="Picture in picture" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z"/></svg>
+        </button>
+        <button class="cb" id="fs" type="button" aria-label="Fullscreen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+      </div>
+    </div>
   </dialog>
 
   <script src="script.js"></script>
